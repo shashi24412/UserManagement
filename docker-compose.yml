@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: FileManagementAPI/Dockerfile
+    ports:
+      - "8040:8080"
+    depends_on:
+      - db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=FileManagementSystem;Username=postgres;Password=mysecretpassword
+
+  migrate:
+    image: mcr.microsoft.com/dotnet/sdk:9.0
+    working_dir: /src
+    volumes:
+      - .:/src
+    depends_on:
+      - db
+    entrypoint: >
+       sh -c "dotnet tool install --global dotnet-ef &&
+           export PATH=\$PATH:/root/.dotnet/tools &&
+           dotnet ef migrations add InitialCreate --context DbContext --project FileManagementAPI/FileManagementAPI.csproj --startup-project FileManagementAPI/FileManagementAPI.csproj &&
+           dotnet ef database update --context DbContext --project FileManagementAPI/FileManagementAPI.csproj --startup-project FileManagementAPI/FileManagementAPI.csproj"
+
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=FileManagementSystem;Username=postgres;Password=mysecretpassword
+
+
+  db:
+    image: postgres:16
+    container_name: filemanagement_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: FileManagementSystem
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

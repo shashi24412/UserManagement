@@ -1,0 +1,37 @@
+# Build artifacts
+**/bin/
+**/obj/
+**/out/
+**/publish/
+
+# IDE and editor folders
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Version control & CI/CD
+.git/
+.gitignore
+.github/
+.azure-pipelines/
+
+# Docker files (not needed inside build context)
+**/Dockerfile*
+**/docker-compose*
+.dockerignore
+
+# Secrets & local environment overrides
+.env
+.env.*
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/*.pfx
+**/*.pem
+
+# Logs, test results, and OS files
+**/TestResults/
+**/*.log
+.DS_Store
+Thumbs.db
