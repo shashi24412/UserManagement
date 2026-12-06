@@ -40,7 +40,7 @@ namespace MyLapAPI
         // [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Test()
         {
-            return await Task.FromResult(Ok("Test successful"));
+            return await Task.FromResult(Ok("CI/CD Pipeline Test successful"));
         }
     }
 }
